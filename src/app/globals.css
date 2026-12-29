@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-paper: oklch(1 0 0);
+  --color-studio: oklch(0.962 0.001 20);
+  --color-line: oklch(0.89 0.002 20);
+  --color-mute: oklch(0.5 0.006 20);
+  --color-ink: oklch(0.17 0.006 20);
+  --color-signal: oklch(0.51 0.2 22);
+  --color-signal-deep: oklch(0.4 0.16 22);
+
+  --font-display: var(--font-tenor), "Optima", "Gill Sans", sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+
+  --text-title: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  --text-title--line-height: 1.05;
+  --text-poster: clamp(3rem, 1.4rem + 6.2vw, 7.25rem);
+  --text-poster--line-height: 0.96;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    interpolate-size: allow-keywords;
+    --header: 4.25rem;
+  }
+  html {
+    scroll-padding-top: calc(var(--header) + 1rem);
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: white;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+/* A link whose underline wipes out and back in on hover. */
+@utility underlined {
+  padding-block: 0.35rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      animation: wipe 0.7s var(--ease-out-soft);
+    }
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding-inline: 2rem;
+  font-weight: 500;
+  color: white;
+  /* The red rises from below on hover. */
+  background: linear-gradient(var(--color-signal), var(--color-signal)) 0 100% / 100% 0%
+    no-repeat var(--color-ink);
+  transition: background-size 0.45s var(--ease-out-soft);
+  &:hover {
+    background-size: 100% 100%;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes wipe {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  45% { background-size: 0% 1px; background-position: 100% 100%; }
+  46% { background-size: 0% 1px; background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+
+@layer components {
+  /* ---------- Header ---------- */
+  .site-header {
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+    view-transition-name: site-header;
+  }
+
+  /* ---------- Dialogs: @starting-style gives native enter and exit motion ---------- */
+  .panel {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    background: var(--color-paper);
+    color: inherit;
+    overscroll-behavior: contain;
+    transition:
+      translate 0.5s var(--ease-out-soft),
+      overlay 0.5s allow-discrete,
+      display 0.5s allow-discrete;
+  }
+  .panel::backdrop {
+    background: oklch(0.17 0.006 20 / 0);
+    transition:
+      background 0.4s,
+      overlay 0.5s allow-discrete,
+      display 0.5s allow-discrete;
+  }
+  .panel[open]::backdrop {
+    background: oklch(0.17 0.006 20 / 0.5);
+  }
+  .panel-right,
+  .panel-left {
+    height: 100dvh;
+    width: min(28rem, 100vw);
+  }
+  .panel-right { margin-left: auto; translate: 100% 0; }
+  .panel-left { translate: -100% 0; }
+  .panel-top { width: 100vw; max-height: 100dvh; translate: 0 -100%; }
+  .panel[open] { translate: 0 0; }
+  @starting-style {
+    .panel-right[open] { translate: 100% 0; }
+    .panel-left[open] { translate: -100% 0; }
+    .panel-top[open] { translate: 0 -100%; }
+    .panel[open]::backdrop { background: oklch(0.17 0.006 20 / 0); }
+  }
+
+  /* ---------- Accordions ---------- */
+  .accordion::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.4s var(--ease-out-soft),
+      content-visibility 0.4s allow-discrete;
+  }
+  .accordion[open]::details-content {
+    block-size: auto;
+  }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion .plus::after { content: "+"; display: block; transition: rotate 0.3s; }
+  .accordion[open] .plus::after { rotate: 45deg; }
+
+  /* ---------- Category index: hovering a name reveals its photograph ---------- */
+  .index-image {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.7s var(--ease-out-soft),
+      opacity 0s 0.7s;
+  }
+  .index-image:first-child { opacity: 1; clip-path: inset(0); }
+  .index:has([data-i]:is(:hover, :focus-visible)) .index-image:first-child { z-index: 0; }
+  .index:has([data-i="0"]:is(:hover, :focus-visible)) .index-image[data-img="0"],
+  .index:has([data-i="1"]:is(:hover, :focus-visible)) .index-image[data-img="1"],
+  .index:has([data-i="2"]:is(:hover, :focus-visible)) .index-image[data-img="2"],
+  .index:has([data-i="3"]:is(:hover, :focus-visible)) .index-image[data-img="3"],
+  .index:has([data-i="4"]:is(:hover, :focus-visible)) .index-image[data-img="4"],
+  .index:has([data-i="5"]:is(:hover, :focus-visible)) .index-image[data-img="5"] {
+    opacity: 1;
+    clip-path: inset(0);
+    z-index: 1;
+    transition: clip-path 0.7s var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .index-list:has(a:hover) a:not(:hover) { color: var(--color-mute); }
+  }
+
+  .rail-progress { transform-origin: 0 50%; }
+}
+
+/* ---------- Motion. Everything is fully visible without it. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+  }
+  .hero-line > span {
+    display: block;
+    animation: rise 1.1s var(--ease-out-soft) backwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+  }
+  .hero-fade { animation: fade 0.9s 0.55s ease-out backwards; }
+  .hero-photo { animation: settle 1.6s var(--ease-out-soft) backwards; }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
+    .unveil {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .parallax {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .ink-in {
+      color: transparent;
+      background-image: linear-gradient(90deg, var(--color-ink) 50%, oklch(0.84 0.003 20) 50%);
+      background-position: 100% 0;
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 52%;
+    }
+    .wordmark-rise {
+      animation: wordmark linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* On the homepage the header starts clear over the hero, then fills in. */
+    .site-header[data-clear] {
+      animation: header-fill linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 140px;
+    }
+  }
+}
+
+@supports (animation-timeline: --rail) {
+  .rail-scope { timeline-scope: --rail; }
+  .rail { scroll-timeline: --rail inline; }
+  .rail-progress {
+    animation: fill linear both;
+    animation-timeline: --rail;
+  }
+}
+
+@keyframes rise { from { translate: 0 105%; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes settle { from { scale: 1.08; } }
+@keyframes reveal { from { opacity: 0; translate: 0 3rem; } }
+@keyframes unveil { from { clip-path: inset(18% 10% 0 10%); } to { clip-path: inset(0); } }
+@keyframes drift { from { translate: 0 -6%; } to { translate: 0 6%; } }
+@keyframes ink { to { background-position: 0 0; } }
+@keyframes wordmark { from { translate: 0 45%; } }
+@keyframes fill { from { scale: 0.2 1; } to { scale: 1 1; } }
+@keyframes header-fill {
+  from { background: transparent; border-color: transparent; }
+}
+
+/* ---------- Page transitions: a product photo grows into its page ---------- */
+::view-transition-group(.morph) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-out-soft);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-group(site-header) { z-index: 10; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  *, ::before, ::after, ::backdrop {
+    transition-duration: 0.01ms !important;
+  }
+}
