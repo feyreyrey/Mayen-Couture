@@ -13,6 +13,7 @@ const sorts = {
 const categoryLabels: Record<Product["category"], string> = {
   outerwear: "Outerwear",
   dresses: "Dresses",
+  caftans: "Caftans",
   evening: "Evening",
   tailoring: "Tailoring",
   tops: "Shirts and knits",

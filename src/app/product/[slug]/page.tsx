@@ -33,11 +33,11 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       <div className="grid lg:grid-cols-[1.15fr_1fr]">
         <div className="no-scrollbar grid gap-1 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto">
           <ViewTransition name={`product-${p.slug}`} share="morph" default="none">
-            <div className="relative aspect-3/4 bg-studio max-lg:w-[92vw] max-lg:shrink-0 max-lg:snap-start">
+            <div className="relative aspect-2/3 bg-studio max-lg:w-[92vw] max-lg:shrink-0 max-lg:snap-start">
               <Image src={productImage(p.slug)} alt={`${p.name} in ${p.color.toLowerCase()}`} fill preload sizes="(min-width:1024px) 54vw, 92vw" className="object-cover" />
             </div>
           </ViewTransition>
-          <div className="relative aspect-3/4 bg-studio max-lg:w-[92vw] max-lg:shrink-0 max-lg:snap-start">
+          <div className="relative aspect-2/3 bg-studio max-lg:w-[92vw] max-lg:shrink-0 max-lg:snap-start">
             <Image src={productDetailImage(p.slug)} alt={`${p.name}, close view`} fill sizes="(min-width:1024px) 54vw, 92vw" className="object-cover" />
           </div>
         </div>

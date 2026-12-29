@@ -107,7 +107,7 @@ export function Header() {
               </ul>
               {active.image && (
                 <div className="relative h-72 w-[38%] overflow-hidden bg-studio">
-                  <Image src={active.image} alt="" fill sizes="38vw" className="object-cover object-[50%_30%]" />
+                  <Image src={active.image} alt="" fill sizes="38vw" className="object-cover object-[50%_7%]" />
                 </div>
               )}
             </div>

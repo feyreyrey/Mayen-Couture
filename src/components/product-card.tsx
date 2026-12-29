@@ -10,7 +10,7 @@ export function ProductCard({ product: p, sizes, eager = false }: { product: Pro
     <article className="group relative">
       <Link href={`/product/${p.slug}`} className="block">
         <ViewTransition name={`product-${p.slug}`} share="morph" default="none">
-          <div className="relative aspect-3/4 overflow-hidden bg-studio">
+          <div className="relative aspect-2/3 overflow-hidden bg-studio">
             <Image src={productImage(p.slug)} alt={`${p.name} in ${p.color.toLowerCase()}`} fill sizes={sizes} loading={eager ? "eager" : "lazy"} className="object-cover" />
             <Image
               src={productDetailImage(p.slug)}
