@@ -2,39 +2,43 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { Rail } from "@/components/rail";
-import { collections, getProduct, productImage, products } from "@/lib/products";
+import { collections, getProduct, productImage, products, type Category } from "@/lib/products";
 
-const newIn = products.filter((p) => p.isNew);
-const evening = ["scarlet-halter-gown", "belted-tea-dress"].map((s) => getProduct(s)!);
+const evening = ["scarlet-halter-gown", "red-spiral-midi"].map((s) => getProduct(s)!);
+// A piece may appear only once per page, or its photo transition has two sources.
+const latest = (category: Category) =>
+  products.filter((p) => p.isNew && p.category === category && !evening.includes(p)).slice(0, 5);
+const newIn = [...latest("caftans"), ...latest("dresses")];
 
 const index = [
+  { slug: "dresses", image: productImage("ember-circles-midi") },
+  { slug: "caftans", image: productImage("sunset-wave-caftan") },
   { slug: "tailoring", image: productImage("windowpane-suit") },
   { slug: "outerwear", image: productImage("sable-wrap-coat") },
-  { slug: "dresses", image: productImage("corduroy-midi-dress") },
   { slug: "evening", image: productImage("cape-train-gown") },
   { slug: "tops", image: productImage("poplin-dress-shirt") },
   { slug: "bottoms", image: productImage("pleated-circle-skirt") },
 ];
 
 const doors = [
-  { label: "Women", href: "/shop/women", image: "/images/editorial/women.jpg", alt: "Woman in a dark green checked coat carrying a burgundy bag" },
+  { label: "Women", href: "/shop/women", image: "/images/editorial/women-midnight-wave.jpg", alt: "Woman in the black, gray and navy Midnight Wave Caftan" },
   { label: "Men", href: "/shop/men", image: "/images/editorial/men.jpg", alt: "Man in a camel blazer and pale jeans seated on a wooden stool" },
 ];
 
 export default function Home() {
   return (
     <>
-      {/* Hero: the copy sits on the same studio grey as the photograph. */}
-      <section className="relative -mt-(--header) grid overflow-clip bg-[#f3f3f4] lg:h-[calc(100svh-2.25rem)] lg:min-h-160 lg:grid-cols-[1.1fr_1fr]">
+      {/* Hero: the copy sits on the same wall color as the photograph. */}
+      <section className="relative grid overflow-clip bg-[#f1e5e3] lg:-mt-(--header) lg:h-[calc(100svh-2.25rem)] lg:min-h-160 lg:grid-cols-[1.32fr_1fr]">
         <div className="relative order-2 overflow-clip max-lg:order-1 max-lg:aspect-4/5 max-lg:max-h-[78svh] max-lg:w-full">
           <Image
-            src="/images/editorial/hero.jpg"
-            alt="Model in a wide-brimmed hat and a long black coat with a ruffled front, against a red diagonal"
+            src="/images/editorial/hero-sunset-wave.jpg"
+            alt="Model walking in the Sunset Wave Caftan, a floor-length design with sheer panels of peach, orange, brown and berry"
             fill
             preload
             fetchPriority="high"
             sizes="(min-width:1024px) 50vw, 100vw"
-            className="hero-photo object-cover object-[50%_35%]"
+            className="hero-photo object-cover object-top"
           />
         </div>
         <div className="order-1 flex flex-col justify-end px-[clamp(1rem,4vw,3.5rem)] py-10 max-lg:order-2 lg:pt-[calc(var(--header)+2rem)] lg:pb-16">
@@ -44,7 +48,7 @@ export default function Home() {
           </h1>
           <div className="hero-fade mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/shop/new" className="btn">Shop new in</Link>
-            <Link href="/product/ruffle-front-coat" className="underlined">See the Ruffle-Front Coat</Link>
+            <Link href="/product/sunset-wave-caftan" className="underlined">See the Sunset Wave Caftan</Link>
           </div>
         </div>
       </section>
@@ -121,7 +125,7 @@ export default function Home() {
         <div aria-hidden className="relative aspect-3/4 overflow-clip bg-studio max-lg:hidden">
           {index.map((c, i) => (
             <div key={c.slug} data-img={i} className="index-image absolute inset-0">
-              <Image src={c.image} alt="" fill sizes="36vw" className="object-cover" />
+              <Image src={c.image} alt="" fill sizes="36vw" className="object-cover object-[50%_20%]" />
             </div>
           ))}
         </div>

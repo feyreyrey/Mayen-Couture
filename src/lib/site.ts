@@ -31,10 +31,11 @@ export const nav: NavItem[] = [
   {
     label: "Women",
     href: "/shop/women",
-    image: "/images/editorial/women.jpg",
+    image: "/images/editorial/women-midnight-wave.jpg",
     links: [
       { label: "All women", href: "/shop/women" },
       { label: "Dresses", href: "/shop/dresses" },
+      { label: "Caftans", href: "/shop/caftans" },
       { label: "Evening", href: "/shop/evening" },
       { label: "Skirts and trousers", href: "/shop/womens-bottoms" },
       { label: "Outerwear", href: "/shop/womens-outerwear" },

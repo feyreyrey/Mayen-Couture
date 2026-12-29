@@ -188,7 +188,8 @@
   .index:has([data-i="2"]:is(:hover, :focus-visible)) .index-image[data-img="2"],
   .index:has([data-i="3"]:is(:hover, :focus-visible)) .index-image[data-img="3"],
   .index:has([data-i="4"]:is(:hover, :focus-visible)) .index-image[data-img="4"],
-  .index:has([data-i="5"]:is(:hover, :focus-visible)) .index-image[data-img="5"] {
+  .index:has([data-i="5"]:is(:hover, :focus-visible)) .index-image[data-img="5"],
+  .index:has([data-i="6"]:is(:hover, :focus-visible)) .index-image[data-img="6"] {
     opacity: 1;
     clip-path: inset(0);
     z-index: 1;

@@ -29,7 +29,7 @@ export function BagPanel() {
               if (!p) return null;
               return (
                 <li key={`${line.slug}-${line.size}`} className="flex gap-4 py-5">
-                  <Link href={`/product/${p.slug}`} onClick={close} className="relative h-32 w-24 shrink-0 bg-studio">
+                  <Link href={`/product/${p.slug}`} onClick={close} className="relative h-36 w-24 shrink-0 bg-studio">
                     <Image src={productImage(p.slug)} alt={p.name} fill sizes="96px" className="object-cover" />
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col">
