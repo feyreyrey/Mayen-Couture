@@ -6,4 +6,5 @@ const money = new Intl.NumberFormat(site.locale, {
   maximumFractionDigits: 0,
 });
 
-export const formatPrice = (amount: number) => money.format(amount);
+export const formatPrice = (amount?: number) =>
+  amount === undefined ? "Price coming soon" : money.format(amount);

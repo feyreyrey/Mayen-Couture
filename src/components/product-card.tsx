@@ -21,11 +21,9 @@ export function ProductCard({ product: p, sizes, eager = false }: { product: Pro
             />
           </div>
         </ViewTransition>
-        <div className="mt-3 flex items-baseline justify-between gap-3">
-          <h3 className="font-medium">{p.name}</h3>
-          <p className="tabular-nums">{formatPrice(p.price)}</p>
-        </div>
+        <h3 className="mt-3 font-medium">{p.name}</h3>
         <p className="text-sm text-mute">{p.color}</p>
+        <p className="mt-1 tabular-nums">{formatPrice(p.price)}</p>
       </Link>
       <SaveButton slug={p.slug} name={p.name} className="absolute! top-2 right-2 rounded-full bg-paper/85" />
     </article>

@@ -35,7 +35,7 @@ export function BagPanel() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex justify-between gap-3">
                       <Link href={`/product/${p.slug}`} onClick={close} className="font-medium">{p.name}</Link>
-                      <span className="tabular-nums">{formatPrice(p.price * line.qty)}</span>
+                      <span className="tabular-nums">{formatPrice((p.price ?? 0) * line.qty)}</span>
                     </div>
                     <p className="text-sm text-mute">{p.color}, {line.size}</p>
                     <div className="mt-auto flex items-center justify-between">

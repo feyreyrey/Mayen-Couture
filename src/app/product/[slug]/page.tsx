@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { AddToBag } from "@/components/add-to-bag";
 import { ProductCard } from "@/components/product-card";
+import { SaveButton } from "@/components/save-button";
 import { formatPrice } from "@/lib/format";
 import { collections, getProduct, productDetailImage, productImage, products, relatedProducts } from "@/lib/products";
 
@@ -53,7 +54,14 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
             <p className="mt-3 text-xl tabular-nums">{formatPrice(p.price)}</p>
             <p className="mt-6 text-lg">{p.description}</p>
             <p className="mt-6 mb-6"><span className="text-mute">Color</span> {p.color}</p>
-            <AddToBag key={p.slug} product={p} />
+            {p.price !== undefined ? (
+              <AddToBag key={p.slug} product={p} />
+            ) : (
+              <div className="flex items-center gap-4 border-y border-line py-4">
+                <p className="flex-1">Not available to order yet. Save it to find it again easily.</p>
+                <SaveButton slug={p.slug} name={p.name} className="size-13! shrink-0 border border-line" />
+              </div>
+            )}
             <div className="mt-10 border-t border-line">
               {notes.map((n) => (
                 <details key={n.title} name="product-notes" className="accordion border-b border-line">

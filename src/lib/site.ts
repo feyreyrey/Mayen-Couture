@@ -3,10 +3,10 @@ export const site = {
   name: "Mayen",
   tagline: "Considered clothing for women and men.",
   description:
-    "Mayen is a modern clothing house: outerwear, tailoring, dresses and evening wear.",
+    "Mayen is a modern clothing house: caftans, dresses, two-piece sets and jumpsuits.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  currency: "USD",
-  locale: "en-US",
+  currency: "NGN",
+  locale: "en-NG",
   /** Fill these in and they appear on the contact page and in the footer. */
   email: "",
   phone: "",
@@ -36,6 +36,8 @@ export const nav: NavItem[] = [
       { label: "All women", href: "/shop/women" },
       { label: "Dresses", href: "/shop/dresses" },
       { label: "Caftans", href: "/shop/caftans" },
+      { label: "Two-piece sets", href: "/shop/sets" },
+      { label: "Jumpsuits", href: "/shop/jumpsuits" },
       { label: "Evening", href: "/shop/evening" },
       { label: "Skirts and trousers", href: "/shop/womens-bottoms" },
       { label: "Outerwear", href: "/shop/womens-outerwear" },

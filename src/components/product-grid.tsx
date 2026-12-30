@@ -4,16 +4,19 @@ import { startTransition, useState, ViewTransition } from "react";
 import type { Product } from "@/lib/products";
 import { ProductCard } from "./product-card";
 
+// Pieces without a price always sort last.
 const sorts = {
   featured: { label: "Featured", compare: null },
-  low: { label: "Price, low to high", compare: (a: Product, b: Product) => a.price - b.price },
-  high: { label: "Price, high to low", compare: (a: Product, b: Product) => b.price - a.price },
+  low: { label: "Price, low to high", compare: (a: Product, b: Product) => (a.price ?? Infinity) - (b.price ?? Infinity) || 0 },
+  high: { label: "Price, high to low", compare: (a: Product, b: Product) => (b.price ?? 0) - (a.price ?? 0) },
 } as const;
 
 const categoryLabels: Record<Product["category"], string> = {
   outerwear: "Outerwear",
   dresses: "Dresses",
   caftans: "Caftans",
+  sets: "Two-piece sets",
+  jumpsuits: "Jumpsuits",
   evening: "Evening",
   tailoring: "Tailoring",
   tops: "Shirts and knits",

@@ -23,7 +23,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the live address when deploying.
 
 ## Still placeholder
 
-- Product names, prices, sizes and descriptions. Dress and caftan photos are Mayen's own; all others are from Unsplash (free licence); IDs are in `scripts/fetch-placeholder-images.sh`.
+- Sizes, descriptions, and the names of pieces that have no price yet. Caftan, dress, set and jumpsuit photos are Mayen's own; all others are from Unsplash (free licence); IDs are in `scripts/fetch-placeholder-images.sh`.
 - Checkout and newsletter sign-up are not connected. Search the code for `TODO`.
 - Our story, contact details and all policy pages.
 
