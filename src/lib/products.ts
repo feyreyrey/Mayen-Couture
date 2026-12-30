@@ -1,5 +1,5 @@
 /**
- * Caftans, dresses, sets and jumpsuits are Mayen's own. Everything else is sample stock.
+ * Caftans, dresses, sets and jumpsuits are Mayen's own. The men's pieces are sample stock.
  * Images live at public/images/products/<slug>.jpg and <slug>-detail.jpg.
  */
 export type Category =
@@ -8,7 +8,6 @@ export type Category =
   | "caftans"
   | "sets"
   | "jumpsuits"
-  | "evening"
   | "tailoring"
   | "tops"
   | "bottoms";
@@ -76,19 +75,10 @@ export const products: Product[] = [
   { slug: "emerald-halter-jumpsuit", name: "Emerald Halter Jumpsuit", gender: "women", category: "jumpsuits", color: "Green and navy", sizes: W, isNew: true, description: "A gathered halter neck, a tasselled tie belt and dramatic wide legs." },
   { slug: "green-patchwork-halter-jumpsuit", name: "Green Patchwork Halter Jumpsuit", gender: "women", category: "jumpsuits", color: "Green and black", sizes: W, isNew: true, description: "Leaves, stripes and dots in panels of green on black, with a halter neck and side pockets." },
   { slug: "midnight-tie-dye-jumpsuit", name: "Midnight Tie-Dye Jumpsuit", gender: "women", category: "jumpsuits", color: "Navy and white", sizes: W, isNew: true, description: "Short sleeves, a fitted waist and very wide legs, with a fine red line down the side." },
-  // Placeholder pieces with stock photos.
-  { slug: "ruffle-front-coat", name: "Ruffle-Front Coat", gender: "women", category: "outerwear", color: "Black", sizes: W, description: "A clean column coat broken by a single line of ruffle, from high collar to hem." },
-  { slug: "sable-wrap-coat", name: "Sable Wrap Coat", gender: "women", category: "outerwear", color: "Camel", sizes: W, description: "Wide lapels, a tie waist and a curved front hem that moves as you walk." },
-  { slug: "cape-train-gown", name: "Cape-Train Gown", gender: "women", category: "evening", color: "Scarlet", sizes: W, description: "Long sleeves and a sharp short hem in front, with a floor-length train behind." },
+  // Men's placeholder pieces with stock photos.
   { slug: "windowpane-suit", name: "Windowpane Three-Piece", gender: "men", category: "tailoring", color: "Blue check", sizes: SUIT, description: "Jacket, waistcoat and trouser cut from one open windowpane check." },
   { slug: "camel-blazer", name: "Unstructured Camel Blazer", gender: "men", category: "tailoring", color: "Camel", sizes: M, description: "Soft shoulders and easy length. Wear it over a T-shirt as readily as a shirt." },
-  { slug: "violet-column-gown", name: "Violet Column Gown", gender: "women", category: "evening", color: "Violet", sizes: W, description: "An off-the-shoulder neckline on a close, uninterrupted line." },
   { slug: "leather-biker", name: "Tan Biker Jacket", gender: "men", category: "outerwear", color: "Tan", sizes: M, description: "An asymmetric zip and wide lapel, sized to layer over a shirt and tie." },
-  { slug: "scarlet-halter-gown", name: "Scarlet Halter Gown", gender: "women", category: "evening", color: "Scarlet", sizes: W, description: "A halter neck and a circle skirt with plenty of sweep." },
-  { slug: "pleated-circle-skirt", name: "Pleated Circle Skirt", gender: "women", category: "bottoms", color: "Black", sizes: W, description: "High-waisted with deep pleats, cut just above the knee." },
-  { slug: "rose-tapered-trouser", name: "Rose Tapered Trouser", gender: "women", category: "bottoms", color: "Rose", sizes: W, description: "A relaxed leg gathered at the ankle, with patch pockets at the hip." },
-  { slug: "fringed-open-knit", name: "Fringed Open Knit", gender: "women", category: "tops", color: "Oat", sizes: ["One size"], description: "A loose open-stitch layer with a V neck and a hand-length fringe." },
-  { slug: "black-moto-jacket", name: "Black Moto Jacket", gender: "women", category: "outerwear", color: "Black", sizes: W, description: "The classic shape: snap lapels, belted hem, silver hardware." },
   { slug: "navy-two-piece", name: "Navy Two-Piece", gender: "men", category: "tailoring", color: "Navy", sizes: SUIT, description: "A trim two-button jacket and tapered trouser for every day of the week." },
   { slug: "rust-bomber", name: "Rust Bomber", gender: "men", category: "outerwear", color: "Rust", sizes: M, description: "A light bomber with ribbed trims and a clean zip front." },
   { slug: "cord-collar-denim", name: "Cord-Collar Denim Jacket", gender: "men", category: "outerwear", color: "Indigo", sizes: M, description: "Dark denim with contrast stitching and a corduroy collar." },
@@ -104,26 +94,19 @@ export type Collection = {
 };
 
 const inCategory = (c: Category) => (p: Product) => p.category === c;
-const both = (g: Product["gender"], c: Category) => (p: Product) =>
-  p.gender === g && p.category === c;
 
 export const collections: Record<string, Collection> = {
   new: { title: "New in", intro: "The latest pieces to join the collection.", match: (p) => !!p.isNew },
-  women: { title: "Women", intro: "Coats, dresses and separates with a strong line.", match: (p) => p.gender === "women" },
+  women: { title: "Women", intro: "Caftans, dresses, sets and jumpsuits in batik, tie-dye and lace.", match: (p) => p.gender === "women" },
   men: { title: "Men", intro: "Tailoring, outerwear and the shirts to go under them.", match: (p) => p.gender === "men" },
   outerwear: { title: "Outerwear", intro: "The piece everyone sees first.", match: inCategory("outerwear") },
   dresses: { title: "Dresses", intro: "From morning to late dinner.", match: inCategory("dresses") },
   caftans: { title: "Caftans", intro: "Floor-length, easy and full of color.", match: inCategory("caftans") },
   sets: { title: "Two-piece sets", intro: "Tops and trousers made to be worn together.", match: inCategory("sets") },
   jumpsuits: { title: "Jumpsuits", intro: "One piece, wide legs, done.", match: inCategory("jumpsuits") },
-  evening: { title: "Evening", intro: "Gowns made for an entrance.", match: inCategory("evening") },
   tailoring: { title: "Tailoring", intro: "Suits and blazers, sharp or soft.", match: inCategory("tailoring") },
   tops: { title: "Shirts and knits", intro: "The layers that do the daily work.", match: inCategory("tops") },
-  bottoms: { title: "Skirts and trousers", intro: "Where every outfit starts.", match: inCategory("bottoms") },
-  "womens-outerwear": { title: "Women's outerwear", intro: "The piece everyone sees first.", match: both("women", "outerwear") },
-  "mens-outerwear": { title: "Men's outerwear", intro: "The piece everyone sees first.", match: both("men", "outerwear") },
-  "womens-bottoms": { title: "Skirts and trousers", intro: "Where every outfit starts.", match: both("women", "bottoms") },
-  "mens-tops": { title: "Men's shirts and knits", intro: "The layers that do the daily work.", match: both("men", "tops") },
+  bottoms: { title: "Trousers", intro: "Where every outfit starts.", match: inCategory("bottoms") },
 };
 
 const bySlug = new Map(products.map((p) => [p.slug, p]));

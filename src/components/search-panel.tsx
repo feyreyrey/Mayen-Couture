@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { productImage, searchProducts } from "@/lib/products";
 import { closePanel, Panel } from "./panel";
 
-const suggestions = ["Coat", "Gown", "Suit", "Dress", "Black"];
+const suggestions = ["Caftan", "Dress", "Set", "Jumpsuit", "Indigo"];
 
 export function SearchPanel() {
   const [query, setQuery] = useState("");
@@ -21,7 +21,7 @@ export function SearchPanel() {
           type="search"
           autoFocus
           aria-label="Search the collection"
-          placeholder="Coat, gown, camel…"
+          placeholder="Caftan, batik, indigo…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="w-full border-b border-ink bg-transparent py-3 font-display text-3xl outline-none placeholder:text-mute/60 focus:border-signal md:text-5xl"

@@ -17,10 +17,9 @@ const categoryLabels: Record<Product["category"], string> = {
   caftans: "Caftans",
   sets: "Two-piece sets",
   jumpsuits: "Jumpsuits",
-  evening: "Evening",
   tailoring: "Tailoring",
   tops: "Shirts and knits",
-  bottoms: "Skirts and trousers",
+  bottoms: "Trousers",
 };
 
 export function ProductGrid({ products }: { products: Product[] }) {

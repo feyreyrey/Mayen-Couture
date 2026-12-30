@@ -4,10 +4,10 @@ import { ProductCard } from "@/components/product-card";
 import { Rail } from "@/components/rail";
 import { collections, getProduct, productImage, products, type Category } from "@/lib/products";
 
-const evening = ["scarlet-halter-gown", "red-spiral-midi"].map((s) => getProduct(s)!);
+const afterDark = ["tiered-lace-maxi", "red-spiral-midi"].map((s) => getProduct(s)!);
 // A piece may appear only once per page, or its photo transition has two sources.
 const latest = (category: Category) =>
-  products.filter((p) => p.isNew && p.category === category && !evening.includes(p)).slice(0, 3);
+  products.filter((p) => p.isNew && p.category === category && !afterDark.includes(p)).slice(0, 3);
 const newIn = (["caftans", "dresses", "sets", "jumpsuits"] as const).flatMap(latest);
 
 const index = [
@@ -16,8 +16,7 @@ const index = [
   { slug: "sets", image: productImage("burgundy-diamond-set") },
   { slug: "jumpsuits", image: productImage("emerald-halter-jumpsuit") },
   { slug: "tailoring", image: productImage("windowpane-suit") },
-  { slug: "outerwear", image: productImage("sable-wrap-coat") },
-  { slug: "evening", image: productImage("cape-train-gown") },
+  { slug: "outerwear", image: productImage("rust-bomber") },
 ];
 
 const doors = [
@@ -92,16 +91,16 @@ export default function Home() {
       <section className="bg-signal-deep text-paper">
         <div className="grid lg:grid-cols-2">
           <div className="unveil relative aspect-4/5 lg:aspect-auto lg:min-h-[56rem]">
-            <Image src="/images/editorial/evening.jpg" alt="Two women in deep red sequinned and pleated evening wear" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_25%]" />
+            <Image src="/images/editorial/celebration-caftan-red.jpg" alt="Woman in the red Celebration Caftan with sheer green, purple and orange panels" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-top" />
           </div>
           <div className="flex flex-col justify-between gap-14 px-[clamp(1rem,4vw,3.5rem)] py-14 lg:py-20">
             <div>
               <h2 className="font-display text-poster">After dark</h2>
-              <p className="mt-6 max-w-md text-lg">Sequins, sweep and a great deal of red. Gowns and dresses for the nights you plan an outfit around.</p>
-              <Link href="/shop/evening" className="underlined mt-6 inline-block">Shop evening</Link>
+              <p className="mt-6 max-w-md text-lg">Sheer color, tiers of lace and a great deal of red, for the nights you plan an outfit around.</p>
+              <Link href="/shop/caftans" className="underlined mt-6 inline-block">Shop caftans</Link>
             </div>
             <div className="grid grid-cols-2 gap-4 md:gap-6 [&_.text-mute]:text-paper/75 [&_button:not(:hover,[aria-pressed=true])]:text-ink">
-              {evening.map((p) => (
+              {afterDark.map((p) => (
                 <ProductCard key={p.slug} product={p} sizes="(min-width:1024px) 22vw, 46vw" />
               ))}
             </div>
