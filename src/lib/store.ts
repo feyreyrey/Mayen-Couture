@@ -58,6 +58,7 @@ const bag = createStore<BagLine[]>("mayen-bag", [], (raw) =>
     ? raw.filter(
         (l): l is BagLine =>
           !!getProduct(l?.slug)?.sizes.includes(l.size) &&
+          getProduct(l.slug)?.price !== undefined &&
           Number.isInteger(l.qty) &&
           l.qty > 0 &&
           l.qty <= MAX_QTY,
