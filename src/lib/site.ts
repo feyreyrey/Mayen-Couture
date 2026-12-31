@@ -1,6 +1,8 @@
 /** Brand-level details. Start here when replacing the template copy. */
 export const site = {
   name: "Mayen",
+  /** Used in emails. */
+  fullName: "Mayen Couture",
   tagline: "Considered clothing for women.",
   description:
     "Mayen is a modern clothing house: caftans, dresses, two-piece sets and jumpsuits.",

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type SubmitEvent } from "react";
+import { countries, deliveryDate, deliveryFor, HOME, nigerianStates } from "@/lib/delivery";
 import { formatPrice } from "@/lib/format";
 import { getProduct, productImage } from "@/lib/products";
 import { startCheckout, useBag } from "@/lib/store";
@@ -22,7 +23,10 @@ export function CheckoutForm({ open }: { open: boolean }) {
   const lines = useBag();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const total = lines.reduce((sum, l) => sum + (getProduct(l.slug)?.price ?? 0) * l.qty, 0);
+  const [country, setCountry] = useState(HOME);
+  const [state, setState] = useState("");
+  const delivery = deliveryFor(country, state);
+  const subtotal = lines.reduce((sum, l) => sum + (getProduct(l.slug)?.price ?? 0) * l.qty, 0);
 
   // Coming back from Paystack with the back button can restore the page mid-submit.
   useEffect(() => {
@@ -70,16 +74,40 @@ export function CheckoutForm({ open }: { open: boolean }) {
           <Field label="Email" name="email" type="email" autoComplete="email" maxLength={200} />
           <Field label="Phone" name="phone" type="tel" autoComplete="tel" maxLength={40} />
           <Field label="Delivery address" name="address" autoComplete="street-address" maxLength={300} className="sm:col-span-2" />
+          <label className="block sm:col-span-2">
+            Country
+            <select
+              name="country"
+              autoComplete="country-name"
+              className={input}
+              value={country}
+              onChange={(e) => {
+                setCountry(e.target.value);
+                setState("");
+              }}
+            >
+              {countries.map((c) => <option key={c}>{c}</option>)}
+            </select>
+          </label>
           <Field label="City" name="city" autoComplete="address-level2" />
-          <Field label="State" name="state" autoComplete="address-level1" />
-          <Field label="Country" name="country" autoComplete="country-name" defaultValue="Nigeria" className="sm:col-span-2" />
+          {country === HOME ? (
+            <label className="block">
+              State
+              <select name="state" required autoComplete="address-level1" className={input} value={state} onChange={(e) => setState(e.target.value)}>
+                <option value="">Choose a state</option>
+                {nigerianStates.map((s) => <option key={s}>{s}</option>)}
+              </select>
+            </label>
+          ) : (
+            <Field label="State or region (if any)" name="state" required={false} autoComplete="address-level1" />
+          )}
           <label className="block sm:col-span-2">
             Order note <span className="text-mute">(optional)</span>
             <textarea name="note" rows={3} maxLength={500} className={`${input} py-3`} />
           </label>
           <div className="sm:col-span-2">
             <button type="submit" disabled={busy} className="btn w-full disabled:opacity-60">
-              {busy ? "Opening secure payment…" : `Pay ${formatPrice(total)}`}
+              {busy ? "Opening secure payment…" : delivery ? `Pay ${formatPrice(subtotal + delivery.fee)}` : "Pay"}
             </button>
             <p role="alert" className="mt-3 text-signal empty:hidden">{error}</p>
             <p className="mt-3 text-sm text-mute">You&apos;ll choose how to pay on Paystack&apos;s secure page. Mayen never sees your card details.</p>
@@ -107,8 +135,17 @@ export function CheckoutForm({ open }: { open: boolean }) {
             );
           })}
         </ul>
-        <p className="mt-4 flex justify-between text-lg"><span>Total</span><span className="tabular-nums">{formatPrice(total)}</span></p>
-        <p className="mt-1 text-sm text-mute">Delivery is not included. We&apos;ll contact you to arrange it.</p>
+        {open && (
+          <p className="mt-4 flex justify-between gap-4">
+            <span>Delivery{delivery && `, ${delivery.label}`}</span>
+            <span className={delivery ? "tabular-nums" : "text-mute"}>{delivery ? formatPrice(delivery.fee) : "Choose your state"}</span>
+          </p>
+        )}
+        <p className="mt-2 flex justify-between text-lg">
+          <span>{delivery ? "Total" : "Subtotal"}</span>
+          <span className="tabular-nums">{formatPrice(subtotal + (delivery?.fee ?? 0))}</span>
+        </p>
+        {delivery && <p className="mt-2 text-sm text-mute">Order today and it should arrive by {deliveryDate(new Date(), delivery.maxDays)}.</p>}
       </section>
     </div>
   );

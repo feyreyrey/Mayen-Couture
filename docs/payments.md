@@ -19,13 +19,29 @@ Facts below were checked on 30 December 2026. Paystack's own site could not be r
 
 A US-registered company could open Stripe or PayPal accounts, but that brings US tax and banking duties. Ask an accountant first.
 
+## Try it now, without any keys
+
+Run `npm run dev`, add something to the bag and check out. With no Paystack key, a stand-in payment page is used and no money moves. The thank-you page links to previews of both emails.
+
+| Keys set | What checkout does |
+| --- | --- |
+| None, on your computer or a Vercel preview | Stand-in payment page. Emails can be previewed but are never sent. |
+| None, on the live site | Shows "Checkout opens soon" |
+| `sk_test_...` | Paystack's own test mode, with real emails if email is set up |
+| `sk_live_...` | Real money, but only once `deliveryConfirmed` is `true` in `src/lib/delivery.ts` |
+
 ## What to collect
 
 | Key | Where it comes from | Where it goes |
 | --- | --- | --- |
 | `PAYSTACK_SECRET_KEY` | Paystack dashboard > Settings > API Keys & Webhooks | `.env.local` on your computer, and Vercel's environment variables |
+| `RESEND_API_KEY` | resend.com > API Keys. Free for up to 100 emails a day and 3,000 a month | Same places |
+| `EMAIL_FROM` | An address on Mayen's own domain, for example `Mayen Couture <orders@YOUR-DOMAIN>` | Same places |
+| `ORDERS_EMAIL` | The inbox where Mayen wants new orders sent. Customer replies go here too | Same places |
 
-That is the only payment key. The public key is not used. Apple Pay needs no separate key. Never put the secret key in code, chat or email.
+Resend needs the domain verified first: it shows a few DNS records to add wherever the domain was bought.
+
+`PAYSTACK_SECRET_KEY` is the only payment key. The public key is not used. Apple Pay needs no separate key. Never put the secret key in code, chat or email.
 
 ## Steps
 
@@ -81,7 +97,11 @@ Pays                                                           takes the money
 | File | Job |
 | --- | --- |
 | `src/lib/paystack.ts` | The connector: the only code that uses the key |
+| `src/lib/payments.ts` | Chooses between live, test, stand-in and closed |
+| `src/lib/paystack-mock.ts` | The stand-in for Paystack |
 | `src/lib/orders.ts` | Checks the order, sets the price, decides if it is really paid |
+| `src/lib/delivery.ts` | Delivery prices, times and countries |
+| `src/lib/email.ts` | The customer's confirmation and the shop's new-order email |
 | `src/app/api/checkout/route.ts` | Starts a payment |
 | `src/app/api/webhooks/paystack/route.ts` | Receives confirmations |
 | `src/app/checkout/` | Checkout and thank-you pages |
@@ -91,10 +111,10 @@ To add another provider later, write a file like `paystack.ts` and call it from 
 ## Before taking real money
 
 - [ ] **Sizes.** Every piece shows XS to XL as a guess. Customers could pay for a size that isn't made.
-- [ ] **Delivery.** The checkout says delivery is not included and will be arranged. Decide on prices and where you ship.
+- [ ] **Delivery.** Every fee, time and country in `src/lib/delivery.ts` is made up. Replace them, then set `deliveryConfirmed` to `true`. Days are working days including making the piece. Public holidays are not skipped.
 - [ ] **Returns, shipping, privacy and terms pages.** Still empty.
 - [ ] **Contact details.** Still empty, so a customer with a payment problem can't reach anyone.
-- [ ] **Order emails and an order list.** Orders are only in the Paystack dashboard for now. Next step: an email service and a small database, added in `handlePaidOrder`.
+- [ ] **Order list.** Orders are in the Paystack dashboard and the shop's inbox. A small database, added in `handlePaidOrder`, would give Mayen a proper list with statuses.
 - [ ] **Stock.** Nothing stops two people buying the last piece.
 
 ## Sources
@@ -102,4 +122,5 @@ To add another provider later, write a file like `paystack.ts` and call it from 
 - Paystack: [accepted documents](https://support.paystack.com/en/articles/2123970), [business types](https://support.paystack.com/hc/en-us/articles/360009972759), [international payments](https://support.paystack.com/en/articles/2130690), [Apple Pay](https://support.paystack.com/en/articles/2132418), [transaction API](https://paystack.com/docs/api/transaction/), [signing secrets](https://support.paystack.com/en/articles/11633026)
 - Fees: [Launchpad](https://launchpad.ng/resources/best-payment-gateways-nigeria), [Onewave](https://www.onewavehq.com/tools/paystack-fee-calculator)
 - PayPal: [TechCabal](https://techcabal.com/2026/01/27/paypal-returns-to-nigeria-after-two-decades-this-time-through-paga/), [Tribune](https://tribuneonlineng.com/key-facts-to-know-as-paypal-goes-live-in-nigeria/), [Flutterwave FAQ](https://flutterwave.com/tz/support/payment-methods/paypal-flutterwave-integration-faqs)
+- Email: [Resend limits](https://resend.com/docs/knowledge-base/what-is-resend-pricing), [repeat-send protection](https://resend.com/docs/dashboard/emails/idempotency-keys)
 - [Zelle](https://www.sofi.com/banking/zelle-faq/does-zelle-work-internationally/), [Stripe in Nigeria](https://docs.stripe.com/payments/countries/nigeria), [Vercel Hobby plan](https://vercel.com/docs/plans/hobby)

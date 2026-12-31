@@ -6,10 +6,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
  * reaches the browser. Amounts are in kobo (₦1 = 100 kobo).
  */
 const API = "https://api.paystack.co";
-const secretKey = () => process.env.PAYSTACK_SECRET_KEY?.trim() ?? "";
-
-/** False until PAYSTACK_SECRET_KEY is set. Checkout stays closed until then. */
-export const paymentsEnabled = () => secretKey() !== "";
+export const secretKey = () => process.env.PAYSTACK_SECRET_KEY?.trim() ?? "";
 
 export type Transaction = {
   status: string;
@@ -17,6 +14,19 @@ export type Transaction = {
   amount: number;
   currency: string;
   metadata: unknown;
+  paid_at?: string | null;
+  /** How they paid: card, bank_transfer, ussd, apple_pay... */
+  channel?: string;
+};
+
+export type InitializeInput = {
+  email: string;
+  /** In kobo. */
+  amount: number;
+  currency: string;
+  reference: string;
+  callback_url: string;
+  metadata: Record<string, unknown>;
 };
 
 async function call(path: string, body?: unknown) {
@@ -32,14 +42,7 @@ async function call(path: string, body?: unknown) {
 }
 
 /** Starts a payment and returns the Paystack page to send the customer to. */
-export async function initializeTransaction(input: {
-  email: string;
-  amount: number;
-  currency: string;
-  reference: string;
-  callback_url: string;
-  metadata: object;
-}): Promise<string> {
+export async function initializeTransaction(input: InitializeInput): Promise<string> {
   // No `channels` here: the methods switched on in the Paystack dashboard are the ones shown.
   const res = await call("/transaction/initialize", { ...input, metadata: JSON.stringify(input.metadata) });
   if (!res.ok || !res.data?.authorization_url) {
@@ -58,7 +61,7 @@ export async function verifyTransaction(reference: string): Promise<Transaction 
 
 /** Checks that a webhook came from Paystack: HMAC-SHA512 of the raw body, keyed with the secret key. */
 export function isFromPaystack(rawBody: string, signature: string | null) {
-  if (!signature || !paymentsEnabled()) return false;
+  if (!signature || !secretKey()) return false;
   const expected = Buffer.from(createHmac("sha512", secretKey()).update(rawBody).digest("hex"));
   const received = Buffer.from(signature);
   return expected.length === received.length && timingSafeEqual(expected, received);
