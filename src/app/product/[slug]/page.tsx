@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         <div className="px-[clamp(1rem,4vw,3.5rem)] py-10 lg:py-14">
           <div className="mx-auto max-w-lg lg:sticky lg:top-[calc(var(--header)+2rem)]">
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-mute">
-              <Link href={`/shop/${p.gender}`} className="hover:text-ink">{collections[p.gender].title}</Link>
+              <Link href="/shop/women" className="hover:text-ink">Women</Link>
               {" / "}
               <Link href={`/shop/${p.category}`} className="hover:text-ink">{collections[p.category].title}</Link>
             </nav>
