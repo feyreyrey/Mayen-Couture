@@ -15,13 +15,6 @@ const index = [
   { slug: "caftans", image: productImage("celebration-caftan-orange") },
   { slug: "sets", image: productImage("burgundy-diamond-set") },
   { slug: "jumpsuits", image: productImage("emerald-halter-jumpsuit") },
-  { slug: "tailoring", image: productImage("windowpane-suit") },
-  { slug: "outerwear", image: productImage("rust-bomber") },
-];
-
-const doors = [
-  { label: "Women", href: "/shop/women", image: "/images/editorial/women-midnight-wave.jpg", alt: "Woman in the black, gray and navy Midnight Wave Caftan" },
-  { label: "Men", href: "/shop/men", image: "/images/editorial/men.jpg", alt: "Man in a camel blazer and pale jeans seated on a wooden stool" },
 ];
 
 export default function Home() {
@@ -67,18 +60,20 @@ export default function Home() {
       </section>
 
       <section aria-label="Shop women and men" className="grid gap-1 md:grid-cols-2">
-        {doors.map((d) => (
-          <Link key={d.label} href={d.href} className="group relative block aspect-4/5 overflow-clip bg-studio">
-            <div className="parallax absolute -inset-y-[8%] inset-x-0">
-              <Image src={d.image} alt={d.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-1000 ease-out-soft group-hover:scale-104" />
-            </div>
-            <div className="absolute inset-0 bg-linear-to-t from-ink/70 to-transparent to-45%" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-paper md:p-10">
-              <h2 className="font-display text-poster">{d.label}</h2>
-              <span className="underlined mb-2">Shop</span>
-            </div>
-          </Link>
-        ))}
+        <Link href="/shop/women" className="group relative block aspect-4/5 overflow-clip bg-studio">
+          <div className="parallax absolute -inset-y-[8%] inset-x-0">
+            <Image src="/images/editorial/women-midnight-wave.jpg" alt="Woman in the black, gray and navy Midnight Wave Caftan" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-1000 ease-out-soft group-hover:scale-104" />
+          </div>
+          <div className="absolute inset-0 bg-linear-to-t from-ink/70 to-transparent to-45%" />
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-paper md:p-10">
+            <h2 className="font-display text-poster">Women</h2>
+            <span className="underlined mb-2">Shop</span>
+          </div>
+        </Link>
+        <Link href="/shop/men" className="flex items-end justify-between bg-ink p-6 text-paper max-md:min-h-64 md:p-10">
+          <h2 className="font-display text-poster">Men</h2>
+          <span className="mb-2">Coming soon</span>
+        </Link>
       </section>
 
       <section className="wrap py-28 md:py-44">

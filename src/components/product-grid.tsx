@@ -12,14 +12,10 @@ const sorts = {
 } as const;
 
 const categoryLabels: Record<Product["category"], string> = {
-  outerwear: "Outerwear",
   dresses: "Dresses",
   caftans: "Caftans",
   sets: "Two-piece sets",
   jumpsuits: "Jumpsuits",
-  tailoring: "Tailoring",
-  tops: "Shirts and knits",
-  bottoms: "Trousers",
 };
 
 export function ProductGrid({ products }: { products: Product[] }) {

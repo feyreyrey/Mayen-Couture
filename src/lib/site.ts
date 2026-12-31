@@ -1,7 +1,7 @@
 /** Brand-level details. Start here when replacing the template copy. */
 export const site = {
   name: "Mayen",
-  tagline: "Considered clothing for women and men.",
+  tagline: "Considered clothing for women.",
   description:
     "Mayen is a modern clothing house: caftans, dresses, two-piece sets and jumpsuits.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -43,13 +43,6 @@ export const nav: NavItem[] = [
   {
     label: "Men",
     href: "/shop/men",
-    image: "/images/editorial/men.jpg",
-    links: [
-      { label: "All men", href: "/shop/men" },
-      { label: "Tailoring", href: "/shop/tailoring" },
-      { label: "Shirts and knits", href: "/shop/tops" },
-      { label: "Outerwear", href: "/shop/outerwear" },
-    ],
   },
   { label: "Our story", href: "/our-story" },
 ];
@@ -104,7 +97,7 @@ export const infoPages: Record<string, { title: string; todo: string[] }> = {
   },
   "size-guide": {
     title: "Size guide",
-    todo: ["Women's measurements", "Men's measurements", "How to measure", "Fit notes"],
+    todo: ["Women's measurements", "How to measure", "Fit notes"],
   },
   "garment-care": {
     title: "Garment care",

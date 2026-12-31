@@ -23,7 +23,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the live address when deploying.
 
 ## Still placeholder
 
-- Sizes, descriptions, and the names of pieces that have no price yet. Caftan, dress, set and jumpsuit photos are Mayen's own; all others are from Unsplash (free licence); IDs are in `scripts/fetch-placeholder-images.sh`.
+- Sizes and descriptions, plus the names of three pieces noted in `src/lib/products.ts`.
+- The Our story photo is stock from Unsplash (free licence), fetched by `scripts/fetch-placeholder-images.sh`. All product photos are Mayen's own.
+- Men is a "coming soon" page: `src/app/shop/men/page.tsx`.
 - Checkout and newsletter sign-up are not connected. Search the code for `TODO`.
 - Our story, contact details and all policy pages.
 
