@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { MAX_QTY } from "./limits";
 import { getProduct } from "./products";
 
 /** A tiny localStorage-backed store, kept in sync across tabs. */
@@ -51,7 +52,6 @@ function createStore<T>(key: string, empty: T, parse: (raw: unknown) => T) {
 }
 
 export type BagLine = { slug: string; size: string; qty: number };
-export const MAX_QTY = 10;
 
 const bag = createStore<BagLine[]>("mayen-bag", [], (raw) =>
   Array.isArray(raw)
@@ -97,4 +97,26 @@ export function setQty(slug: string, size: string, qty: number) {
 
 export function toggleSaved(slug: string) {
   saved.set((s) => (s.includes(slug) ? s.filter((x) => x !== slug) : [...s, slug]));
+}
+
+const PENDING = "mayen-checkout";
+
+/** Remembers which payment the current bag belongs to. */
+export function startCheckout(reference: string) {
+  try {
+    localStorage.setItem(PENDING, reference);
+  } catch {
+    // Without storage the bag simply isn't emptied after paying.
+  }
+}
+
+/** Empties the bag once its own payment is confirmed. Reopening an old receipt leaves a newer bag alone. */
+export function finishCheckout(reference: string) {
+  try {
+    if (localStorage.getItem(PENDING) !== reference) return;
+    localStorage.removeItem(PENDING);
+  } catch {
+    return;
+  }
+  bag.set(() => []);
 }

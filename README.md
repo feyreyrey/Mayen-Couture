@@ -18,6 +18,7 @@ npm run lint
 | Product photos | `public/images/products/<slug>.jpg` and `<slug>-detail.jpg` |
 | Colors, type, animation | `src/app/globals.css` |
 | Homepage | `src/app/page.tsx` |
+| Payments and orders | `src/lib/paystack.ts`, `src/lib/orders.ts` |
 
 Set `NEXT_PUBLIC_SITE_URL` to the live address when deploying.
 
@@ -26,7 +27,8 @@ Set `NEXT_PUBLIC_SITE_URL` to the live address when deploying.
 - Sizes and descriptions, plus the names of three pieces noted in `src/lib/products.ts`.
 - The Our story photo is stock from Unsplash (free licence), fetched by `scripts/fetch-placeholder-images.sh`. All product photos are Mayen's own.
 - Men is a "coming soon" page: `src/app/shop/men/page.tsx`.
-- Checkout and newsletter sign-up are not connected. Search the code for `TODO`.
+- Checkout stays closed until `PAYSTACK_SECRET_KEY` is set. Setup steps are in `docs/payments.md`.
+- Newsletter sign-up and order emails are not connected. Search the code for `TODO`.
 - Our story, contact details and all policy pages.
 
 ## Motion

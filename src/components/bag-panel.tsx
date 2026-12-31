@@ -2,15 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { formatPrice } from "@/lib/format";
 import { getProduct, productImage } from "@/lib/products";
-import { MAX_QTY, setQty, useBag } from "@/lib/store";
+import { MAX_QTY } from "@/lib/limits";
+import { setQty, useBag } from "@/lib/store";
 import { closePanel, Panel } from "./panel";
 
 export function BagPanel() {
   const lines = useBag();
-  const [notice, setNotice] = useState(false);
   const total = lines.reduce((sum, l) => sum + (getProduct(l.slug)?.price ?? 0) * l.qty, 0);
   const close = () => closePanel("bag");
 
@@ -56,11 +55,7 @@ export function BagPanel() {
               <span>Subtotal</span>
               <span className="tabular-nums">{formatPrice(total)}</span>
             </div>
-            {/* TODO: send the bag to a payment provider (Stripe, Shopify, Paystack). */}
-            <button type="button" className="btn w-full" onClick={() => setNotice(true)}>Checkout</button>
-            <p role="status" className="mt-3 min-h-5 text-sm text-mute">
-              {notice && "Checkout opens soon. Your bag is saved on this device."}
-            </p>
+            <Link href="/checkout" className="btn w-full" onClick={close}>Checkout</Link>
           </div>
         </>
       )}
